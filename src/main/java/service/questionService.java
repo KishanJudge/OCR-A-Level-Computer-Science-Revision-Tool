@@ -27,6 +27,7 @@ public class questionService {
     }
 
     //need to do error handling wi returnMessage
+    //returns a list with the question list as the first ekement, and the return message as the second.
     public List<Object> fetchQuestionsFromTopic(String givenTopic) {
 
         List<Object> returnMult = new ArrayList<>();
