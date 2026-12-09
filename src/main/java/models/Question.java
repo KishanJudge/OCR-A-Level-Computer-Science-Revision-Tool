@@ -1,4 +1,5 @@
 package models;
+import java.time.LocalDateTime;
 
 public class Question {
     
@@ -8,12 +9,27 @@ public class Question {
     private int correctAnswerIndex;
     private String feedback;
 
-    public Question(int givenQuestionID, String givenQuestionTopic, String givenQuestion, int givenCorrectAnswerIndex, String givenFeedback) {
+    private boolean answered;
+    private int attempts;
+    private int correctAttempts;
+    private LocalDateTime lastAnswered;
+
+
+    public Question(int givenQuestionID, String givenQuestionTopic, 
+        String givenQuestion, int givenCorrectAnswerIndex, 
+        String givenFeedback, boolean givenAnswered, 
+        int givenAttempts, int givenCorrectAttempts,
+        LocalDateTime givenLastAnswered) {
         questionID = givenQuestionID;
         questionTopic = givenQuestionTopic;
         question = givenQuestion;
         correctAnswerIndex = givenCorrectAnswerIndex;
         feedback = givenFeedback;
+        answered = givenAnswered;
+        attempts = givenAttempts;
+        correctAttempts = givenCorrectAttempts;
+        lastAnswered = givenLastAnswered;
+    
     }
 
     public int getQuestionID() {

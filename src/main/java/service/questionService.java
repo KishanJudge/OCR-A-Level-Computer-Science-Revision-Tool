@@ -54,4 +54,14 @@ public class questionService {
             return null;
         }
     }
+
+    public void fetchUnansweredQuestions(List<Question> questions) {
+        //iterate through the questions and check if they are unanswered
+        //if they are, add them to a new list of questions. 
+        //return that list
+
+        for (Question q : questions) {
+            //if q.get
+        }
+    }
 }

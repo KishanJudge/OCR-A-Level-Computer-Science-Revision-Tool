@@ -39,6 +39,7 @@ public class dbSetup {
     }
 
     //creates the question bank table
+    //for boolean, true = 1, false = 0
     private void createQuestionBankTable()  throws SQLException {
         //SQL - creates fields for question_id, topic, the question itself, and feedback.
         String SQL = """
@@ -46,9 +47,13 @@ public class dbSetup {
                 question_id INTEGER PRIMARY KEY,
                 question_topic TEXT NOT NULL,
                 question TEXT NOT NULL,
-                correct_answer_index,
-                feedback TEXT NOT NULL
-                )
+                correct_answer_index INTEGER,
+                feedback TEXT NOT NULL,
+                answered BOOLEAN DEFAULT 0,
+                attempts INTEGER,
+                correct_attempts INTEGER,
+                lastAnswered TEXT
+                
                 """;
 
         //try to execute the SQL, if it fails print stack trace & error message
