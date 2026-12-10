@@ -55,13 +55,42 @@ public class questionService {
         }
     }
 
-    public void fetchUnansweredQuestions(List<Question> questions) {
+    public List<Question> fetchUnansweredQuestions(List<Question> questions) {
+    
         //iterate through the questions and check if they are unanswered
         //if they are, add them to a new list of questions. 
         //return that list
 
+        List<Question> filteredQuestions = new ArrayList<>();
+
         for (Question q : questions) {
-            //if q.get
+            if (q.getAnswered() == true) {
+                filteredQuestions.add(q);
+            }
         }
+
+        return filteredQuestions;
+    }
+
+    
+
+    public void fetchIncorrectQuestionsByOrder(List<Question> questions) {
+
+        //return questions by order of % incorrect attempts
+        
+        List<Question> filteredQuestions = new ArrayList<>();
+        float percentage;
+
+        for (Question q : questions) {
+            //find the percentage of incorrect attempts on the question
+            //knowing the maximum number of questions in the bank is around 1 thousand
+            //I will be using merge sort because insertion sort avg / worst is O(n^2) which is too high
+            //
+
+            percentage = (float) ((q.getAttempts() - q.getCorrectAttempts()) / q.getAttempts() * 100);
+
+
+        }
+    
     }
 }

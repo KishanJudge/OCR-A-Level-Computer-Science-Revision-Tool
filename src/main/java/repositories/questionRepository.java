@@ -57,8 +57,12 @@ public class questionRepository {
                     rs.getString("question_topic"),
                     rs.getString("question"),
                     rs.getInt("correct_answer_index"),
-                    rs.getString("feedback")
-                );
+                    rs.getString("feedback"),
+                    rs.getBoolean("answered"),
+                    rs.getInt("attempts"),
+                    rs.getInt("correct_attempts"),
+                    rs.getString("last_answered")
+                ));
             }
 
             return fetchedQuestion;
@@ -93,7 +97,11 @@ public class questionRepository {
                     rs.getString("question_topic"),
                     rs.getString("question"),
                     rs.getInt("correct_answer_index"),
-                    rs.getString("feedback")
+                    rs.getString("feedback"),
+                    rs.getBoolean("answered"),
+                    rs.getInt("attempts"),
+                    rs.getInt("correct_attempts"),
+                    rs.getString("last_answered")
                 ));
             }
 

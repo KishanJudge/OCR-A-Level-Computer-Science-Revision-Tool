@@ -12,14 +12,14 @@ public class Question {
     private boolean answered;
     private int attempts;
     private int correctAttempts;
-    private LocalDateTime lastAnswered;
+    private String lastAnswered;
 
 
     public Question(int givenQuestionID, String givenQuestionTopic, 
         String givenQuestion, int givenCorrectAnswerIndex, 
         String givenFeedback, boolean givenAnswered, 
         int givenAttempts, int givenCorrectAttempts,
-        LocalDateTime givenLastAnswered) {
+        String givenLastAnswered) {
         questionID = givenQuestionID;
         questionTopic = givenQuestionTopic;
         question = givenQuestion;
@@ -65,5 +65,33 @@ public class Question {
     }
     public void setFeedback(String givenFeedback) {
         feedback = givenFeedback;
+    }
+
+    public boolean getAnswered() {
+        return answered;
+    }
+    public void setAnswered(boolean givenAnswered) {
+        answered = givenAnswered;
+    }
+
+    public int getAttempts() {
+        return attempts;
+    }
+    public void setAttempts(int givenAttempts) {
+        attempts = givenAttempts;
+    }
+
+    public int getCorrectAttempts() {
+        return correctAttempts;
+    }
+    public void setCorrectAttempts(int givenCorrectAttempts) {
+        correctAttempts = givenCorrectAttempts;
+    }
+
+    public String getLastAnswered() {
+        return lastAnswered;
+    }
+    public void setLastAnswered(String givenLastAnswered) {
+        lastAnswered = givenLastAnswered;
     }
 }
